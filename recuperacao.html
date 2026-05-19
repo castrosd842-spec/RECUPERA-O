@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Recuperação</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background-color: lightgray;
+    text-align: center;
+    padding-top: 50px;
+}
+
+.box{
+    background-color: white;
+    width: 400px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input{
+    padding: 8px;
+    margin-top: 10px;
+}
+
+button{
+    padding: 8px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+<h1 id="titulo">1 - Guarda do Castelo</h1>
+
+<p id="texto">
+Digite sua idade:
+</p>
+
+<input type="text" id="entrada">
+
+<br>
+
+<button onclick="verificar()">
+Verificar
+</button>
+
+<p id="resultado"></p>
+
+</div>
+
+<script>
+
+let fase = 1;
+
+function verificar(){
+
+    let valor =
+    document.getElementById("entrada").value;
+
+    if(fase == 1){
+
+        if(Number(valor) >= 18){
+
+            document.getElementById("resultado").innerHTML =
+            "Entrada permitida";
+
+            proximaFase();
+        }
+        else{
+
+            document.getElementById("resultado").innerHTML =
+            "Entrada negada";
+        }
+    }
+
+    else if(fase == 2){
+
+        if(valor == "fogo"){
+
+            document.getElementById("resultado").innerHTML =
+            "Pode passar";
+
+            proximaFase();
+        }
+        else{
+
+            document.getElementById("resultado").innerHTML =
+            "Ponte bloqueada";
+        }
+    }
+
+    else if(fase == 3){
+
+        if(Number(valor) > 100){
+
+            document.getElementById("resultado").innerHTML =
+            "Ganhou desconto";
+
+            proximaFase();
+        }
+        else{
+
+            document.getElementById("resultado").innerHTML =
+            "Sem desconto";
+
+            proximaFase();
+        }
+    }
+
+    else if(fase == 5){
+
+        let partes = valor.split(",");
+
+        let idade = Number(partes[0]);
+        let espada = partes[1];
+
+        if(idade >= 16 && espada == "sim"){
+
+            document.getElementById("resultado").innerHTML =
+            "Pode participar";
+
+            proximaFase();
+        }
+        else{
+
+            document.getElementById("resultado").innerHTML =
+            "Não pode participar";
+        }
+    }
+
+    else if(fase == 6){
+
+        if(valor == ""){
+
+            document.getElementById("resultado").innerHTML =
+            "Digite uma senha";
+        }
+
+        else if(valor == "1234"){
+
+            document.getElementById("resultado").innerHTML =
+            "Cofre aberto";
+
+            proximaFase();
+        }
+
+        else{
+
+            document.getElementById("resultado").innerHTML =
+            "Senha incorreta";
+        }
+    }
+}
+
+function proximaFase(){
+
+    setTimeout(function(){
+
+        fase++;
+
+        document.getElementById("resultado").innerHTML = "";
+        document.getElementById("entrada").value = "";
+
+        if(fase == 2){
+
+            document.getElementById("titulo").innerHTML =
+            "2 - Ponte do Dragão";
+
+            document.getElementById("texto").innerHTML =
+            "Digite a palavra secreta:";
+        }
+
+        else if(fase == 3){
+
+            document.getElementById("titulo").innerHTML =
+            "3 - Loja do Reino";
+
+            document.getElementById("texto").innerHTML =
+            "Digite o valor da compra:";
+        }
+
+        else if(fase == 4){
+
+            document.getElementById("titulo").innerHTML =
+            "4 - Feitiço do Mago";
+
+            document.getElementById("texto").innerHTML =
+            "Contagem:";
+
+            let numeros = "";
+
+            for(let i = 1; i <= 5; i++){
+
+                numeros = numeros + i + " ";
+            }
+
+            document.getElementById("resultado").innerHTML =
+            numeros;
+
+            setTimeout(proximaFase,2000);
+        }
+
+        else if(fase == 5){
+
+            document.getElementById("titulo").innerHTML =
+            "5 - Torneio";
+
+            document.getElementById("texto").innerHTML =
+            "Digite idade e espada separado por vírgula EX: 16,sim";
+        }
+
+        else if(fase == 6){
+
+            document.getElementById("titulo").innerHTML =
+            "6 - Cofre";
+
+            document.getElementById("texto").innerHTML =
+            "Digite a senha:";
+        }
+
+        else if(fase == 7){
+
+            let brindes = 0;
+
+            for(let i = 1; i <= 3; i++){
+
+                let compra =
+                Number(prompt("Compra do cliente " + i));
+
+                if(compra > 100){
+
+                    brindes++;
+                }
+            }
+
+            document.getElementById("titulo").innerHTML =
+            "7 - Clientes da Feira";
+
+            document.getElementById("texto").innerHTML =
+            "Finalizado";
+
+            document.getElementById("resultado").innerHTML =
+            "Total de brindes: " + brindes;
+        }
+
+    },1000);
+}
+
+</script>
+
+</body>
+</html>
