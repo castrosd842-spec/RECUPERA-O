@@ -1,0 +1,120 @@
+# Recuperação - Lógica de Programação
+
+Esse projeto foi feito para a atividade de recuperação usando HTML, CSS e JavaScript.
+
+A ideia dos exercícios é treinar:
+- if e else
+- operadores lógicos
+- for
+- input
+- funções
+- interação com usuário
+
+---
+
+# Exercícios do projeto
+
+## 1 - Guarda do Castelo
+O usuário digita a idade.
+
+Se tiver 18 anos ou mais:
+- Entrada permitida
+
+Senão:
+- Entrada negada
+
+---
+
+## 2 - Ponte do Dragão
+O usuário precisa digitar a palavra secreta:
+
+fogo
+
+Se acertar:
+- Pode passar
+
+Se errar:
+- Ponte bloqueada
+
+---
+
+## 3 - Loja do Reino
+O usuário informa o valor da compra.
+
+Se a compra for maior que 100:
+- Ganhou desconto
+
+Senão:
+- Sem desconto
+
+---
+
+## 4 - Feitiço do Mago
+O programa mostra os números de 1 até 5 usando for.
+
+---
+
+## 5 - Torneio dos Guerreiros
+O guerreiro precisa:
+- ter 16 anos ou mais
+- possuir espada
+
+Se cumprir:
+- Pode participar
+
+Senão:
+- Não pode participar
+
+---
+
+## 6 - Cofre do Reino
+Senha correta:
+1234
+
+Se acertar:
+- Cofre aberto
+
+Se errar:
+- Senha incorreta
+
+Se deixar vazio:
+- Digite uma senha
+
+---
+
+## 7 - Clientes da Feira
+O sistema pergunta o valor da compra de 3 clientes.
+
+Se a compra for maior que 100:
+- ganha brinde
+
+No final:
+- mostra total de brindes
+
+---
+
+# Tecnologias usadas
+
+- HTML
+- CSS
+- JavaScript
+
+---
+
+# Como executar
+
+1. Baixe os arquivos
+2. Abra o arquivo index.html
+3. O projeto vai abrir no navegador
+
+---
+
+# Objetivo
+
+Praticar lógica de programação e aprender a usar JavaScript junto com HTML.
+
+---
+
+# Autor
+
+Projeto feito por aluno do curso Jovem Programador.
